@@ -1,0 +1,321 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #333;
+    font-family: 'Arial Black', sans-serif; /* フォントを少し力強く */
+    color: white;
+    padding: 10px;
+    margin: 0;
+    user-select: none; /* 要素選択を禁止 */
+}
+
+/* -------------------------------------- */
+/* --- 縦向き (デフォルト/スマホ縦画面) --- */
+/* -------------------------------------- */
+
+#main-content {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    width: 100%;
+    max-width: 400px; 
+}
+
+#horizontal-game-layout {
+    display: flex;
+    flex-direction: column; 
+    gap: 15px; 
+    border: 5px solid #000;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    padding: 10px;
+    background-color: #222;
+    width: 95%; 
+    margin-bottom: 20px;
+}
+
+.game-controls {
+    display: none; 
+}
+
+#core-game-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#side-panel {
+    display: flex;
+    flex-direction: row; 
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    order: 1; 
+}
+
+#board-container {
+    position: relative;
+    order: 2; 
+}
+
+#tetris-canvas {
+    border: 1px solid #555;
+    background-color: #000;
+    display: block;
+}
+
+
+/* -------------------------------------- */
+/* --- 横向き (スマホ横向き/PC/タブレット) --- */
+/* -------------------------------------- */
+
+@media (min-width: 600px) and (min-aspect-ratio: 1/1) {
+    body {
+        padding: 0;
+        justify-content: center;
+        overflow: hidden; 
+    }
+
+    #main-content {
+        max-width: 95vw;
+        max-height: 95vh;
+        width: auto;
+        height: auto;
+    }
+
+    #horizontal-game-layout {
+        flex-direction: row; 
+        align-items: flex-start;
+        gap: 0; 
+        padding: 10px;
+        margin: 0;
+        width: auto;
+        height: auto;
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    #core-game-area {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 10px;
+        border: 5px solid #000;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        background-color: #222;
+        order: 2;
+        margin: 0 10px; /* 左右のボタンエリアとの間隔 */
+    }
+
+    #board-container {
+        order: 2; 
+        /* 盤面を中央に寄せるための微調整 */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    #side-panel {
+        order: 1; 
+        flex-direction: column; 
+        width: 110px; 
+        gap: 10px;
+    }
+
+    /* --- 操作ボタンエリア（両端）のスタイリング --- */
+    .game-controls {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        width: 150px; 
+        height: 400px; 
+        background: rgba(0, 0, 0, 0.3); /* 少し濃く */
+        border-radius: 10px;
+        padding: 5px;
+        box-sizing: border-box;
+        margin: 10px 0;
+    }
+
+    #left-controls {
+        order: 1;
+        display: grid;
+        grid-template-areas:
+            ". . ."
+            "left down right";
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 5px;
+        
+    }
+    
+    #left-controls button {
+        height: 100%;
+        padding: 15px 0;
+        font-size: 1.5em;
+        background-color: rgba(121, 85, 72, 0.8); 
+        color: white;
+        border-radius: 50%; 
+        box-shadow: 0 4px 0 #5d4037; /* 立体感 */
+        transition: transform 0.1s;
+    }
+    #left-controls button:active {
+        transform: translateY(4px);
+        box-shadow: none;
+    }
+
+    #btn-left { grid-area: left; }
+    #btn-right { grid-area: right; }
+    #btn-down { 
+        grid-area: down; 
+        background-color: rgba(76, 175, 80, 0.8); 
+        font-size: 1.8em;
+    }
+    
+
+    #right-controls {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        padding: 10px;
+    }
+
+    #right-controls button {
+        width: 100%;
+        height: 45%;
+        font-size: 1.5em;
+        font-weight: bold;
+        color: white;
+        border: none;
+        border-radius: 15px;
+        touch-action: manipulation;
+        opacity: 0.9;
+        box-shadow: 0 5px 0 rgba(0,0,0,0.3);
+        transition: transform 0.1s;
+    }
+    #right-controls button:active {
+        transform: translateY(5px);
+        box-shadow: none;
+    }
+    
+    #btn-rotate { background-color: #2196F3; }
+    #btn-hard-drop { background-color: #FF9800; }
+}
+
+/* --- スコア/レベル表示の強化 --- */
+.info-box {
+    padding: 8px;
+    border: 2px solid #555;
+    border-radius: 5px;
+    background-color: #333;
+    font-size: 1.0em; /* 少し大きく */
+    font-weight: bold;
+    text-align: center;
+    overflow: hidden; /* スコアポップアップのための領域確保 */
+}
+
+
+/* --- コンボ表示エリアのスタイリング --- */
+#combo-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5em;
+    font-weight: bold;
+    color: #ffeb3b; /* 派手な黄色 */
+    text-shadow: 0 0 10px #ff4500, 0 0 20px #ff4500;
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.show-combo {
+    animation: fade-out 0.8s ease-out forwards;
+}
+
+@keyframes fade-out {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -150%) scale(1.5); } /* より上に飛んでいく */
+}
+
+/* --- スコアポップアップ --- */
+#score-popup-container {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.score-popup {
+    position: absolute;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #4CAF50; /* 緑色 */
+    text-shadow: 1px 1px 2px #000;
+    opacity: 0;
+    animation: score-fly 0.7s ease-out forwards;
+    white-space: nowrap;
+}
+
+@keyframes score-fly {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-50px); }
+}
+
+/* --- レベルアップ時のフラッシュ --- */
+#level-up-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    opacity: 0;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.flash-effect {
+    animation: flash 0.3s ease-in-out forwards;
+}
+
+@keyframes flash {
+    0% { opacity: 0.8; }
+    50% { opacity: 0.1; }
+    100% { opacity: 0; }
+}
+
+
+/* --- NEXTピース関連 (変更なし) --- */
+.next-box h3 {
+    margin: 0 0 5px 0;
+    font-size: 1em;
+    color: #eee;
+    text-align: center;
+}
+
+#next-piece-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px;
+    background-color: #111;
+    border-radius: 5px;
+}
+
+.next-slot {
+    width: 80px;
+    height: 80px;
+    margin: 3px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
